@@ -50,7 +50,7 @@ The hosted Firestore database starts empty. Existing student rows in a local MyS
 - Coding prompts, Java starter drafts, examples, and hints. The coding area does not execute submitted code.
 - Aptitude, reasoning, and computer science practice questions with explanations.
 - Daily and weekly practice tests with saved results.
-- HR and manager interview prompts. AI interview feedback requires `OPENAI_API_KEY` and may incur provider charges.
+- HR and manager interview practice with spoken questions, microphone transcription, and spoken AI feedback. Browser speech recognition requires microphone permission and works best in Chrome; AI feedback requires `OPENAI_API_KEY` and may incur provider charges.
 - Profile and learning progress saved to a student's Firestore account and loaded after sign-in on another device.
 
 ## API endpoints
