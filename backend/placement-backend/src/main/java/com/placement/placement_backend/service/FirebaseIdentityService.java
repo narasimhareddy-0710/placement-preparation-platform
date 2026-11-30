@@ -54,11 +54,22 @@ public class FirebaseIdentityService {
         request.put("password", password);
         request.put("returnSecureToken", true);
         JsonNode response = post("signInWithPassword", request, true);
+        String idToken = response.path("idToken").asText();
+
+        // Firebase's signInWithPassword response does not reliably include emailVerified.
+        // Query the account record with the fresh ID token so verification state is current.
+        ObjectNode lookupRequest = objectMapper.createObjectNode();
+        lookupRequest.put("idToken", idToken);
+        JsonNode lookupResponse = post("lookup", lookupRequest, false);
+        JsonNode users = lookupResponse.path("users");
+        boolean emailVerified = users.isArray() && !users.isEmpty()
+                && users.get(0).path("emailVerified").asBoolean(false);
+
         return new SignedInAccount(
                 response.path("localId").asText(),
                 response.path("email").asText(email),
-                response.path("emailVerified").asBoolean(false),
-                response.path("idToken").asText());
+                emailVerified,
+                idToken);
     }
 
     public void sendVerificationEmail(String idToken) {
